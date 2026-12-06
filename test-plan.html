@@ -7,7 +7,7 @@
     <p>This page records the test plan and December 5 verification for the <a href="deliverables.html#deliverables">course submission</a>.</p>
     <section id="submission-results">
       <h2>Submission test results</h2>
-      <p>Build <code>d484077</code> was tested on Windows with Python 3.12.14. The app check ran from an extracted copy of the public source ZIP using the existing development environment.</p>
+      <p>Build <code>d484077</code> was tested on Windows with Python 3.12.14. A fresh environment created with <code>uv sync --locked --dev</code> passed all 21 tests and the sample conversion from the extracted public ZIP. A first attempt in a deeply nested Windows folder encountered a pytest import failure. Repeating setup with a shorter virtual environment path resolved it.</p>
       <table class="course-checklist">
         <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
         <tbody>
