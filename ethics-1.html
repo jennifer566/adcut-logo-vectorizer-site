@@ -44,6 +44,61 @@
     </section>
 
     <section><h2>Shared principles</h2><ul><li>Test against foreseeable misuse, invalid input, and failure conditions.</li><li>Preserve independent safeguards when software controls safety-critical outcomes.</li><li>Report limitations plainly and never design a system to mislead auditors, users, or regulators.</li><li>Minimize collection of customer data and obtain explicit permission before sharing it.</li><li>Document evidence, unresolved risk, and escalation decisions so responsibility remains visible.</li></ul></section>
+
+    <section id="ethics-2">
+      <h2>Ethics 2: Revised analysis</h2>
+      <p>All four team members attended the November 23, 2026 discussion: Jennifer Lee, Hamsini Tankala, Vibhas Nair, and Alex Tang.</p>
+      <p>The two detailed cases apply the class framework for legal and ethical judgment, the ACM Code, four ethical lenses, and engineering escalation. Volkswagen is drawn from Ethics 1. Amazon Prime is a separate case from the Section 2 discussion guide.</p>
+
+      <h3>Case 1. Volkswagen's emissions defeat device</h3>
+      <ol>
+        <li><strong>Legal and ethical classification.</strong> Illegal and unethical. Volkswagen pleaded guilty in the U.S. to offenses connected with its emissions scheme. The software deliberately gave regulators a false picture of ordinary driving emissions, which undermined informed oversight.</li>
+        <li><strong>Moral judgment.</strong> An engineer might feel a personal duty of loyalty to coworkers whose jobs depend on a launch. That loyalty can explain the pressure to stay quiet. It cannot justify concealing pollution risks from the people exposed to them.</li>
+        <li><strong>ACM principles.</strong> Principle 1.3, <em>Be honest and trustworthy</em>, applies because the test behavior misrepresented normal operation. Principle 1.2, <em>Avoid harm</em>, applies because excess pollution exposes the public to foreseeable harm. Principle 2.5, <em>Give comprehensive and thorough evaluations of computer systems and their impacts, including analysis of possible risks</em>, calls for evaluating representative driving conditions.</li>
+        <li><strong>Four lenses.</strong>
+          <ul>
+            <li><strong>Consequences.</strong> Delay or redesign the product because the health and environmental costs of the scheme outweigh the benefit of an on-time launch.</li>
+            <li><strong>Duties.</strong> Refuse to misrepresent on-road emissions because certification requires truthful evidence.</li>
+            <li><strong>Character.</strong> An engineer with integrity would document the discrepancy and press for a genuine fix.</li>
+            <li><strong>Fairness.</strong> The company gained sales while buyers, the public, and compliant competitors bore costs they had no chance to reject.</li>
+          </ul>
+          All four support stopping the deceptive release.
+        </li>
+        <li><strong>Who decided and who paid.</strong> Managers and engineers with authority over design, approval, and release made the relevant decisions. Drivers and people exposed to the pollution lacked meaningful notice or consent. A recall can reduce future exposure, while earlier emissions and any resulting health effects cannot be undone.</li>
+        <li><strong>Where to act.</strong> The engineer should raise the discrepancy in writing at design review or when testing first reveals different emissions control behavior. Step 5 is to propose a compliant calibration or delay. Step 6 is to escalate to compliance and Step 7 is to decline the implementation or approval of deceptive behavior.</li>
+      </ol>
+      <p><strong>Example escalation email.</strong> Emissions calibration release sign-off</p>
+      <blockquote><p>I cannot approve a calibration that enables full emissions controls only during certification testing. Our review shows that this behavior differs from ordinary driving, so the certification results would misrepresent the vehicles we plan to sell. I recommend holding the release, documenting the discrepancy, and running representative road tests on a compliant calibration. Please add the compliance lead to the decision review before any certification submission.</p></blockquote>
+      <p>Sources: <a href="https://www.justice.gov/archives/opa/pr/volkswagen-ag-sentenced-connection-conspiracy-cheat-us-emissions-tests">U.S. Department of Justice sentencing announcement</a> and <a href="https://www.epa.gov/vw/learn-about-volkswagen-violations">EPA Volkswagen case summary</a>.</p>
+
+      <h3>Case 2. Amazon Prime enrollment and cancellation</h3>
+      <ol>
+        <li><strong>Legal and ethical classification.</strong> Illegal and unethical under the course framework, taking the practices described in the FTC complaint as the facts of the exercise. The FTC alleged violations of federal consumer protection law and obtained a settlement requiring changes to enrollment and cancellation. The settlement resolved the allegations. Ethically, a design that obscures recurring charges or puts unnecessary barriers in the way of cancellation undermines a customer's choice.</li>
+        <li><strong>Moral judgment.</strong> People can reasonably differ about whether a single, clearly labeled retention offer is acceptable. Continuing to charge after a customer tried to cancel raises a different concern because the customer's expressed intention is already clear.</li>
+        <li><strong>ACM principles.</strong> Principle 1.3, <em>Be honest and trustworthy</em>, calls for clear enrollment terms and controls that do what their labels promise. Principle 1.2, <em>Avoid harm</em>, applies to avoidable charges and time spent seeking refunds. Principle 2.5 calls for assessing mistaken enrollment and failed cancellation alongside retention metrics.</li>
+        <li><strong>Four lenses.</strong>
+          <ul>
+            <li><strong>Consequences.</strong> Easy, transparent enrollment and cancellation prevent unwanted charges and reduce the time consumers spend disputing them.</li>
+            <li><strong>Duties.</strong> Charge customers only after clear consent and honor a request to stop renewal.</li>
+            <li><strong>Character.</strong> A trustworthy engineer would report how the design affects customers even when the retention dashboard improves.</li>
+            <li><strong>Fairness.</strong> Customers with less time, technical confidence, or ability to navigate a long flow bear more of the burden while the company keeps subscription revenue.</li>
+          </ul>
+          All four support a clear cancellation path with explicit consent before charging.
+        </li>
+        <li><strong>Who decided and who paid.</strong> Product leaders and the people who approved the subscription flows controlled the choices. Affected customers bore unwanted charges and the cost of finding and navigating cancellation. A refund can reverse a charge. Lost time and the resulting loss of trust can persist.</li>
+        <li><strong>Where to act.</strong> Before rolling out a checkout or cancellation redesign, document failed cancellations and mistaken sign-ups. Step 5 is to propose a direct cancellation route and explicit opt-in. Step 6 is to escalate the evidence to product and compliance leads. Step 7 applies if asked to approve a flow that obscures consent.</li>
+      </ol>
+      <p><strong>Example escalation email.</strong> Prime enrollment and cancellation review</p>
+      <blockquote><p>The proposed flow makes it difficult to tell when checkout enrolls a customer in a recurring subscription and places extra screens between a cancellation request and confirmation. I recommend a separate, clearly labeled enrollment choice and a direct cancellation action with immediate confirmation. We should test whether users can explain the charge and complete cancellation, and review mistaken sign-ups and failed attempts alongside retention. Please hold the rollout until product, accessibility, and compliance review those results.</p></blockquote>
+      <p>Sources: <a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/2123050-amazoncom-inc-rosca-ftc-v">FTC case record</a> and <a href="https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon">FTC settlement announcement</a>.</p>
+
+      <h3>Applying the framework to the other original cases</h3>
+      <ul>
+        <li><strong>Therac-25.</strong> Rare input sequences still matter when a single failure can cause irreversible injury. The engineers and leaders controlling release had a duty to investigate repeated incidents and protect patients who could neither detect nor consent to the risk. Steps 2, 5, and 6 support documenting the incidents, proposing independent dose interlocks and verification, and escalating to safety leadership before continued operation.</li>
+        <li><strong>Cambridge Analytica.</strong> An app user's choice did not convey their friends' informed consent. ACM 1.6, <em>Respect privacy</em>, and the fairness lens place responsibility on both the people requesting access and the platform designers controlling defaults. Steps 5 and 6 support proposing least-privilege access and direct opt-in, then escalating oversharing at design review.</li>
+      </ul>
+      <p>Course references: <a href="https://www.cs.unc.edu/~stotts/COMP523-F26/slides/ethics-2.pdf">Ethics 2 prompt</a>, <a href="https://www.cs.unc.edu/~stotts/COMP523-F26/slides/what_to_do.pdf">What Can You Do?</a>, <a href="https://www.cs.unc.edu/~stotts/COMP523-F26/slides/se_ethics.pdf">Ethics Scenarios</a>, <a href="https://www.cs.unc.edu/~stotts/COMP523-F26/slides/sect2_cases.pdf">Section 2 case guide</a>, and the <a href="https://www.acm.org/code-of-ethics">ACM Code of Ethics</a>.</p>
+    </section>
   </main>
   <footer class="site-footer"><div class="content-shell footer-inner"><p>Adcut Logo Vectorizer, UNC COMP 523</p><a href="#top">Back to top</a></div></footer><script src="script.js"></script>
 </body>
