@@ -158,7 +158,6 @@ a {
 
 .hero {
   position: relative;
-  min-height: calc(100vh - 74px);
   display: grid;
   align-items: center;
   overflow: hidden;
@@ -167,6 +166,140 @@ a {
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 84px),
     var(--unc-navy);
   color: var(--white);
+}
+
+.hero-status,
+.hero-status a {
+  color: #d8e9f5;
+}
+
+.hero-status {
+  margin-bottom: 0;
+}
+
+.app-preview {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #b8d6e8;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--unc-navy);
+  box-shadow: 0 24px 58px rgba(7, 26, 51, 0.36);
+}
+
+.app-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.app-preview figcaption {
+  padding: 14px 18px;
+  border-top: 1px solid #dce8f2;
+  font-size: 0.9rem;
+}
+
+.workflow-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.workflow-strip li {
+  padding: 14px;
+  border-top: 3px solid var(--carolina);
+  background: var(--white);
+  color: var(--unc-navy);
+  font-weight: 700;
+}
+
+.contact-directory .contact-row {
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.contact-directory .contact-row span,
+.contact-directory .contact-row a {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.contact-directory .contact-row span {
+  color: #c1d9ed;
+}
+
+.team-contact-action {
+  margin-top: 20px;
+}
+
+.copy-feedback {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.resource-links,
+.submission-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.resource-links {
+  margin: 20px 0 0;
+}
+
+.final-submission {
+  margin-bottom: 36px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid #bad8ec;
+  border-radius: 14px;
+  background: #edf6fc;
+}
+
+.final-submission h2,
+.deliverables-heading {
+  margin-bottom: 12px;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+}
+
+.final-submission p {
+  margin-bottom: 0;
+}
+
+.final-submission .hero-actions {
+  margin: 16px 0 0;
+}
+
+.final-submission .button.secondary {
+  border-color: #8eb5d0;
+  color: var(--unc-navy);
+  background: var(--white);
+}
+
+.submission-links {
+  margin-top: 16px;
+}
+
+.rehearsal-notes summary {
+  width: fit-content;
+  color: var(--unc-navy);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.rehearsal-notes p:first-of-type {
+  margin-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .workflow-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .hero::after {
@@ -189,6 +322,11 @@ a {
 
 .hero-copy {
   max-width: 650px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.75rem, 6vw, 5.35rem);
+  line-height: 1;
 }
 
 .eyebrow {

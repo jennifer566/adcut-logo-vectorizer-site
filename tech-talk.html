@@ -17,15 +17,6 @@
     <p>A 20-minute tutorial explaining how raster artwork becomes scalable SVG paths and CAD geometry. Every Team E member participates in preparation and delivery.</p>
     <p><a class="button primary document-download" href="https://docs.google.com/presentation/d/1UoqWPydlGiz2buYKvtcxbhBs7_bXLKz8MtU4EAxjxVA/edit" target="_blank" rel="noopener noreferrer">Open in Google Slides</a></p>
 
-    <section><h2>Presentation roles and timing</h2>
-      <table class="course-checklist"><thead><tr><th>Presenter</th><th>Slides</th><th>Planned time</th></tr></thead><tbody>
-        <tr><td>Jennifer Lee</td><td>1-3: motivation, raster versus vector</td><td>4 minutes</td></tr>
-        <tr><td>Hamsini Tankala</td><td>4-6: pipeline, color segmentation, curves</td><td>4 minutes</td></tr>
-        <tr><td>Vibhas Nair</td><td>7-9: topology, formats, live demonstration</td><td>6 minutes</td></tr>
-        <tr><td>Alex Tang</td><td>10-12: quality, implementation, repeatable tutorial</td><td>4 minutes</td></tr>
-      </tbody></table><p>The remaining two minutes cover transitions and questions. The deck includes exact speaker notes and a fallback demonstration path.</p>
-    </section>
-
     <section><h2>Repeat the demonstration</h2><ol>
       <li>Install <a href="https://docs.astral.sh/uv/">uv</a>, clone the <a href="https://github.com/jennifer566/adcut-logo-vectorizer">development repository</a>, and open a terminal in the repository.</li>
       <li>Run <code>uv sync --locked --dev</code> to create the locked environment.</li>
@@ -35,11 +26,17 @@
       <li>Compare the raster source with the SVG curve preview. Record color-region, closed-path, and curve-segment counts.</li>
       <li>Download both SVG and DXF. Open the SVG in a browser and inspect its path data in a text editor.</li>
       <li>Inspect DXF entities with <code>uv run python -c "import ezdxf; d=ezdxf.readfile('adcut-vectorized.dxf'); print([(e.dxftype(), e.dxf.layer) for e in d.modelspace()])"</code>.</li>
-      <li>Explain that successful serialization does not establish fabrication readiness. Scale, topology, CAD import, and client acceptance still require validation.</li>
+      <li>Review scale, topology, and CAD import before using an output for fabrication.</li>
     </ol></section>
 
-    <section><h2>Demo fallback</h2><p>If the live application cannot start, use the three repository samples and the deck's captured outputs. Walk through the same controls, show the SVG path commands, and use the automated test results as evidence. Do not substitute unverified customer artwork.</p></section>
     <section><h2>Technical references</h2><ul><li><a href="https://github.com/visioncortex/vtracer">VTracer project and tracing modes</a></li><li><a href="https://www.w3.org/TR/SVG/paths.html">W3C SVG path specification</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths">MDN SVG path tutorial</a></li><li><a href="https://ezdxf.readthedocs.io/">ezdxf documentation</a></li><li><a href="https://github.com/meerk40t/svgelements">svgelements</a></li></ul></section>
+    <section>
+      <details class="rehearsal-notes">
+        <summary>Archived rehearsal notes</summary>
+        <p>The planned 20 minutes gave four minutes each to the opening and pipeline, six to the demo, four to quality and the tutorial, and two to transitions and questions.</p>
+        <p>The demo fallback used bundled samples and the deck’s captured outputs to illustrate the same controls and SVG path commands.</p>
+      </details>
+    </section>
   </main>
   <footer class="site-footer"><div class="content-shell footer-inner"><p>Adcut Logo Vectorizer, UNC COMP 523</p><a href="#top">Back to top</a></div></footer><script src="script.js"></script>
 </body>

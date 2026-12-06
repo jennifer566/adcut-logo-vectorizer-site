@@ -37,15 +37,17 @@
     <section class="section-pad offwhite" id="deliverables">
       <div class="content-shell">
         <div class="section-heading">
-          <p class="eyebrow">Deliverables</p>
           <h1 class="page-title">Deliverables</h1>
-          <p>Course presentations, formal deliverables D1–D5, and supporting plans.</p>
         </div>
-        <p><a href="https://docs.google.com/presentation/d/118mVT3tOhR-2WCXMzADdkC0qfY0RijvJvJpLnFfj8ms/edit?usp=sharing">Open the midterm presentation in Google Slides</a> · <a href="assets/adcut-logo-vectorizer-midterm.pptx" download>Download the archived midterm PowerPoint</a></p>
-        <p><a href="tech-talk.html">Open the image vectorization tech talk and tutorial</a></p>
-        <p><a href="assets/adcut-working-demo.mp4?v=handoff-2026-11-30">Watch the working demo clip</a> <span>(captioned MP4)</span></p>
-        <p><a href="assets/adcut-final-presentation.pptx?v=handoff-2026-11-30" download>Download the final presentation slides</a> · <a href="assets/adcut-final-presentation-silent.mp4?v=handoff-2026-11-30">Watch the silent presentation cut (14:17)</a>. Team narration is pending.</p>
-        <p><a href="design-document.html#platform-selection">Read the platform selection and tradeoffs</a></p>
+        <section class="final-submission" aria-labelledby="final-presentation">
+          <h2 id="final-presentation">Final presentation</h2>
+          <p>The 14:17 silent cut is available now. Team narration will be added later.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="assets/adcut-final-presentation-silent.mp4?v=handoff-2026-11-30">Watch the silent video</a>
+            <a class="button secondary" href="assets/adcut-final-presentation.pptx?v=handoff-2026-11-30" download>Download PowerPoint</a>
+          </div>
+        </section>
+        <h2 class="deliverables-heading">Formal deliverables</h2>
         <div class="deliverable-grid">
           <article>
             <span>D1</span>
@@ -77,15 +79,25 @@
             <p>The course submission uses the application source from <a href="https://github.com/jennifer566/adcut-logo-vectorizer/commit/d484077d9a472631ca46eb75e0e0a45c72bdbce2">commit <code>d484077</code></a>. The ZIP includes the application, locked dependencies, tests, original geometric samples, and a Windows quick start.</p>
             <p><a href="assets/adcut-source-d484077.zip" download>Download the submitted source ZIP</a></p>
             <p><a href="user-manual.html#windows-setup">Install and run from the ZIP</a> · <a href="https://github.com/jennifer566/adcut-logo-vectorizer/blob/d484077d9a472631ca46eb75e0e0a45c72bdbce2/README.md">Read the developer README</a> · <a href="test-plan.html#submission-results">Review test results</a></p>
-            <p>Extract the ZIP into a short Windows path such as <code>C:\adcut</code>. Install uv, open PowerShell in the extracted source folder, and run <code>uv sync --locked --dev</code> followed by <code>uv run streamlit run app.py</code>. Try <code>examples/holes-and-curves.png</code> with the default settings.</p>
-            <p>Adcut confirmed the November 30 email handoff. Nick Dokich accessed the materials, ran the app, and completed the <a href="handoff-plan.html#acceptance-checklist">client acceptance checklist</a>.</p>
           </article>
         </div>
-        <div class="supporting-deliverables">
-          <h2>Supporting plans</h2>
-          <p><a href="documentation-plan.html">Documentation plan</a> identifies the information required by operators, installers, and future developers.</p>
-          <p><a href="handoff-plan.html">Client handoff plan</a> describes packaging, installation, ownership, training, validation, and final delivery.</p>
-        </div>
+        <section class="supporting-deliverables">
+          <h2 class="deliverables-heading">Midterm and tech talk</h2>
+          <ul class="submission-links">
+            <li><a href="https://docs.google.com/presentation/d/118mVT3tOhR-2WCXMzADdkC0qfY0RijvJvJpLnFfj8ms/edit?usp=sharing">Midterm slides</a></li>
+            <li><a href="assets/adcut-logo-vectorizer-midterm.pptx" download>Midterm PowerPoint backup</a></li>
+            <li><a href="tech-talk.html">Image vectorization tech talk and tutorial</a></li>
+          </ul>
+        </section>
+        <section class="supporting-deliverables">
+          <h2 class="deliverables-heading">Supporting materials</h2>
+          <ul class="submission-links">
+            <li><a href="documentation-plan.html">Documentation plan</a></li>
+            <li><a href="handoff-plan.html#handoff-result">Client handoff and November 30 acceptance</a></li>
+            <li><a href="design-document.html#platform-selection">Platform selection</a></li>
+            <li><a href="assets/adcut-working-demo.mp4?v=handoff-2026-11-30">Short working demo</a></li>
+          </ul>
+        </section>
       </div>
     </section>
   </main>

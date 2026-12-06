@@ -37,310 +37,97 @@
     <section class="hero section-pad">
       <div class="hero-grid content-shell">
         <div class="hero-copy">
-          <p class="eyebrow">Open-source CAD preparation for water jet cutting</p>
+          <p class="eyebrow">UNC COMP 523 / Team E</p>
           <h1>Adcut Logo Vectorizer</h1>
-          <p class="hero-lede">A local tool that helps Adcut employees turn customer artwork into vector files for CAD review. Adcut successfully completed the <a href="handoff-plan.html#acceptance-checklist">handoff acceptance checklist</a> for the delivered build.</p>
-          <div class="hero-actions" aria-label="Primary page actions">
-            <a class="button primary" href="#contact">Contact Team</a>
-            <a class="button secondary" href="deliverables.html">View Deliverables</a>
+          <p class="hero-lede">A local Windows tool that turns customer artwork into color-separated vector paths for CAD review before water jet cutting.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="deliverables.html">View Deliverables</a>
+            <a class="button secondary" href="assets/adcut-working-demo.mp4?v=handoff-2026-11-30">Watch the app demo</a>
           </div>
-          <dl class="hero-facts" aria-label="Project highlights">
-            <div>
-              <dt>Inputs</dt>
-              <dd>JPEG, PNG, WEBP, GIF, PDF</dd>
-            </div>
-            <div>
-              <dt>Outputs</dt>
-              <dd>DXF R2000, SVG, and JSON report</dd>
-            </div>
-            <div>
-              <dt>Platform</dt>
-              <dd>Python / Streamlit, local Windows first</dd>
-            </div>
-          </dl>
+          <p class="hero-status">Adcut confirmed <a href="handoff-plan.html#handoff-result">handoff acceptance</a> on November 30.</p>
         </div>
-
-        <div class="hero-visual" aria-label="Illustration of color regions becoming closed vector paths">
-          <div class="visual-toolbar">
-            <span></span>
-            <span></span>
-            <span></span>
-            <strong>logo-to-cad.preview</strong>
-          </div>
-          <div class="vector-stage">
-            <canvas id="vectorCanvas" width="760" height="520" aria-hidden="true"></canvas>
-            <div class="stage-label top-left">Color regions</div>
-            <div class="stage-label bottom-right">Closed CAD paths</div>
-          </div>
-          <div class="visual-footer">
-            <span>Material channels</span>
-            <div class="material-dots" aria-hidden="true">
-              <i class="mat-blue"></i>
-              <i class="mat-green"></i>
-              <i class="mat-gold"></i>
-              <i class="mat-white"></i>
-            </div>
-          </div>
-        </div>
+        <figure class="app-preview">
+          <img src="assets/adcut-app-preview.png" width="1024" height="410" alt="In the Adcut app, the source sample and its traced SVG preview appear side by side, each with a dark ring and a blue region.">
+          <figcaption>Submitted build with the bundled holes-and-curves sample</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section-pad offwhite" id="overview">
+      <div class="content-shell">
+        <div class="two-column">
+          <h2>From artwork to CAD</h2>
+          <div class="copy-block">
+            <p>Adcut operators use logo colors to identify flooring or turf materials. The app traces those regions into closed paths, lets operators review the result at a chosen scale, and exports DXF R2000, SVG, and a JSON report.</p>
+            <p><a href="specifications.html#submission-scope">D1 specifications</a> · <a href="design-document.html">D2 architecture and design</a></p>
+          </div>
+        </div>
+        <ol class="workflow-strip" id="workflow">
+          <li>Upload artwork</li>
+          <li>Trace color regions</li>
+          <li>Review the preview</li>
+          <li>Export files</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact">
       <div class="content-shell two-column">
         <div>
-          <p class="eyebrow">Project Overview</p>
-          <h2>From customer artwork to geometry for CAD review</h2>
+          <p class="eyebrow">Team E</p>
+          <h2>Team and client contacts</h2>
+          <a class="button primary team-contact-action" href="mailto:jclee1@unc.edu,htankala@ad.unc.edu,vibhasn@ad.unc.edu,alextang@unc.edu">Email the whole team</a>
+          <p class="copy-feedback" data-copy-status aria-live="polite"></p>
         </div>
-        <div class="copy-block">
-          <p>Adcut needs a dependable local tool for converting customer logos into 2D CAD drawings used in water jet cutting. The key challenge is preserving color boundaries as separate, closed vector paths because each distinct color section needs its own geometry, even when the material is the same.</p>
-          <p>Adcut owners and employees can upload artwork, adjust tracing settings, inspect the preview, and export files for CAD review. The submitted build runs locally. Manual path editing and native DWG export are deferred.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad" id="roles">
-      <div class="content-shell">
-        <div class="section-heading">
-          <p class="eyebrow">Team Roles</p>
-          <h2>Responsibilities for the semester.</h2>
-        </div>
-        <div class="roles-grid">
-          <article>
-            <span>Client Manager</span>
-            <h3>Jennifer Lee</h3>
-            <p>Primary development-team contact for course and client coordination.</p>
-          </article>
-          <article>
-            <span>Project Manager</span>
-            <h3>Hamsini Tankala</h3>
-            <p>Tracks milestones, meeting follow-ups, and project schedule updates.</p>
-          </article>
-          <article>
-            <span>Technical Lead</span>
-            <h3>Vibhas Nair</h3>
-            <p>Coordinates architecture decisions for image processing, tracing, and export.</p>
-          </article>
-          <article>
-            <span>Web and Documentation Lead</span>
-            <h3>Alex Tang</h3>
-            <p>Maintains the project website, deliverable links, and public-facing documentation.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad" id="workflow">
-      <div class="content-shell">
-        <div class="section-heading">
-          <p class="eyebrow">Workflow</p>
-          <h2>Five steps from upload to CAD export</h2>
-        </div>
-        <div class="workflow-grid">
-          <article class="workflow-step">
-            <span>01</span>
-            <h3>Upload Image</h3>
-            <p>Accept common customer file formats including JPEG, PNG, WEBP, GIF, and PDF.</p>
-          </article>
-          <article class="workflow-step">
-            <span>02</span>
-            <h3>Color Reduction</h3>
-            <p>Group similar colors into manageable material channels while preserving important logo features.</p>
-          </article>
-          <article class="workflow-step">
-            <span>03</span>
-            <h3>Vectorization</h3>
-            <p>Trace each color channel into closed paths suitable for downstream CAD handling.</p>
-          </article>
-          <article class="workflow-step">
-            <span>04</span>
-            <h3>Optional Review</h3>
-            <p>Preview is a nice-to-have. Manual boundary correction and path adjustment remain subject to feasibility and team scope decisions.</p>
-          </article>
-          <article class="workflow-step">
-            <span>05</span>
-            <h3>Export</h3>
-            <p>Prioritize DXF for AutoCAD or IGEMS. DWG is also requested; SVG is a fallback. Exact format versions and units need confirmation.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad navy-band" id="technical-design">
-      <div class="content-shell">
-        <div class="section-heading inverted">
-          <p class="eyebrow">Technical Design</p>
-          <h2>An open-source local pipeline built for operator control.</h2>
-        </div>
-        <p>The submitted platform uses Python 3.11-3.13, Streamlit, VTracer, svgelements, and ezdxf. It traces color regions into SVG curves, preserves Bezier geometry as native DXF splines, and exports SVG, DXF R2000, and a JSON conversion report. See the <a href="design-document.html">D2 design document</a> for the architecture, platform decisions, system metaphor, and remaining validation work.</p>
-        <div class="tech-layout">
-          <article class="tech-panel large">
-            <h3>Application Layer</h3>
-            <p>Streamlit provides the selected local browser interface with a Python processing pipeline. React/Vue were considered for richer editing but would add a separate frontend and API.</p>
-          </article>
-          <article class="tech-panel">
-            <h3>Image Processing</h3>
-            <p>Pillow and pypdfium2 decode uploads. VTracer performs color clustering and spline-mode SVG tracing.</p>
-          </article>
-          <article class="tech-panel">
-            <h3>Vector Tracing</h3>
-            <p>svgelements parses SVG paths while preserving cubic and quadratic Bezier curves. Circle and arc recognition, shared boundaries, and tolerances still require implementation and validation.</p>
-          </article>
-          <article class="tech-panel">
-            <h3>CAD Export</h3>
-            <p>ezdxf supports DXF generation, with SVG output available for inspection and interchange.</p>
-          </article>
-          <article class="tech-panel">
-            <h3>Packaging</h3>
-            <p>The submitted source ZIP uses uv for a locked, repeatable setup. See the <a href="user-manual.html#windows-setup">Windows installation instructions</a>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad" id="requirements">
-      <div class="content-shell">
-        <div class="section-heading">
-          <p class="eyebrow">Specifications</p>
-          <h2>Submitted scope and requirements</h2>
-          <p>The <a href="specifications.html#submission-scope">final scope summary</a> records what the submitted build delivers, what the team deferred, and what still needs validation with Adcut.</p>
-          <p><a href="specifications.html">Read the updated D1 specifications and open questions</a></p>
-        </div>
-        <div class="requirements-grid">
-          <article>
-            <h3>Functional Requirements</h3>
-            <ul>
-              <li>Accept JPEG, PNG, WEBP, GIF, and PDF artwork files.</li>
-              <li>Allow configurable color reduction to match logo colors to material zones.</li>
-              <li>Generate accurate closed paths along color boundaries without gaps or overlaps.</li>
-              <li>Prioritize DXF export, assess DWG feasibility, and retain SVG as a fallback; confirm downstream compatibility.</li>
-            </ul>
-          </article>
-          <article>
-            <h3>Non-Functional Requirements</h3>
-            <ul>
-              <li>Run locally on an operator's Windows machine.</li>
-              <li>Evaluate local and cloud deployment; the client has left both open for discussion.</li>
-              <li>Use open-source, commercially viable tools with no recurring licensing fees.</li>
-              <li>Provide a straightforward interface for non-software engineers.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad offwhite" id="team">
-      <div class="content-shell">
-        <div class="section-heading">
-          <p class="eyebrow">Team</p>
-          <h2>UNC COMP 523 project team.</h2>
-        </div>
-        <div class="team-grid">
-          <article class="person-card lead">
-            <span class="avatar">JL</span>
-            <h3>Jennifer Lee</h3>
-            <p>Team Contact</p>
-            <a href="mailto:jclee1@unc.edu">jclee1@unc.edu</a>
-          </article>
-          <article class="person-card">
-            <span class="avatar">HT</span>
-            <h3>Hamsini Tankala</h3>
-            <p>Project Team</p>
-            <a href="mailto:htankala@ad.unc.edu">htankala@ad.unc.edu</a>
-          </article>
-          <article class="person-card">
-            <span class="avatar">VN</span>
-            <h3>Vibhas Nair</h3>
-            <p>Project Team</p>
-            <a href="mailto:vibhasn@ad.unc.edu">vibhasn@ad.unc.edu</a>
-          </article>
-          <article class="person-card">
-            <span class="avatar">AT</span>
-            <h3>Alex Tang</h3>
-            <p>Project Team</p>
-            <a href="mailto:alextang@unc.edu">alextang@unc.edu</a>
-          </article>
-        </div>
+        <address class="contact-directory">
+          <strong>Development team</strong>
+          <div class="contact-row">
+            <div><b>Jennifer Lee</b><span>Client manager and team contact</span><a href="mailto:jclee1@unc.edu">jclee1@unc.edu</a></div>
+            <button type="button" data-copy-email="jclee1@unc.edu" aria-label="Copy Jennifer Lee’s email">Copy</button>
+          </div>
+          <div class="contact-row">
+            <div><b>Hamsini Tankala</b><span>Project manager</span><a href="mailto:htankala@ad.unc.edu">htankala@ad.unc.edu</a></div>
+            <button type="button" data-copy-email="htankala@ad.unc.edu" aria-label="Copy Hamsini Tankala’s email">Copy</button>
+          </div>
+          <div class="contact-row">
+            <div><b>Vibhas Nair</b><span>Technical lead</span><a href="mailto:vibhasn@ad.unc.edu">vibhasn@ad.unc.edu</a></div>
+            <button type="button" data-copy-email="vibhasn@ad.unc.edu" aria-label="Copy Vibhas Nair’s email">Copy</button>
+          </div>
+          <div class="contact-row">
+            <div><b>Alex Tang</b><span>Web and documentation lead</span><a href="mailto:alextang@unc.edu">alextang@unc.edu</a></div>
+            <button type="button" data-copy-email="alextang@unc.edu" aria-label="Copy Alex Tang’s email">Copy</button>
+          </div>
+          <strong>Client</strong>
+          <div class="contact-row">
+            <div><b>Nick Dokich</b><span>Adcut</span><a href="mailto:ndokich@gmail.com">ndokich@gmail.com</a></div>
+            <button type="button" data-copy-email="ndokich@gmail.com" aria-label="Copy Nick Dokich’s email">Copy</button>
+          </div>
+        </address>
       </div>
     </section>
 
     <section class="section-pad offwhite" id="rules">
       <div class="content-shell two-column">
-        <div>
-          <p class="eyebrow">Team Rules</p>
-          <h2>Working agreements and coding practices.</h2>
-        </div>
+        <h2>Team rules</h2>
         <div class="rules-list">
-          <p><strong>Communication:</strong> Keep project decisions visible to the full team and document action items after meetings.</p>
-          <p><strong>Version control:</strong> Use GitHub as the source of truth for website and code updates.</p>
-          <p><strong>Review:</strong> Check major changes with at least one teammate before treating them as final.</p>
-          <p><strong>Client focus:</strong> Prioritize local Windows usability, clean CAD output, and clear operator controls.</p>
+          <p><strong>Communication</strong> Keep project decisions visible to the team and document action items after meetings.</p>
+          <p><strong>Version control</strong> Use GitHub for website and application updates.</p>
+          <p><strong>Review</strong> Check major changes with at least one teammate.</p>
+          <p><strong>Client focus</strong> Prioritize local Windows usability, CAD output quality, and clear operator controls.</p>
         </div>
       </div>
     </section>
 
     <section class="section-pad" id="links">
       <div class="content-shell">
-        <div class="section-heading">
-          <p class="eyebrow">Related Links</p>
-          <h2>Resources for course tracking and implementation.</h2>
-        </div>
-        <div class="links-grid">
-          <a href="https://www.cs.unc.edu/~stotts/COMP523-F26/website.html">COMP 523 website directions</a>
-          <a href="https://www.cs.unc.edu/~stotts/COMP523-F26/deliverables.html">COMP 523 deliverables</a>
-          <a href="https://www.cs.unc.edu/~stotts/COMP523-F26/funcSpec.html">COMP 523 specifications guide</a>
-          <a href="https://github.com/jennifer566/adcut-logo-vectorizer-site">Project website repository</a>
-          <a href="https://github.com/jennifer566/adcut-logo-vectorizer">Public development repository</a>
-          <a href="https://github.com/users/jennifer566/projects/3">Development project board</a>
-          <a href="https://adcut.net/">Adcut products and services</a>
-          <a href="https://vectable.ai/">Vectable (client-suggested reference)</a>
-          <a href="https://github.com/visioncortex/vtracer">VTracer</a>
-          <a href="https://github.com/meerk40t/svgelements">svgelements</a>
-          <a href="https://docs.astral.sh/uv/">uv</a>
-          <a href="https://ezdxf.readthedocs.io/">ezdxf</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-band" id="contact">
-      <div class="content-shell contact-layout">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Project coordination and client contact.</h2>
-        </div>
-        <div class="contact-stack">
-          <address>
-            <strong>Development Team</strong>
-            <div class="contact-row">
-              <span>Jennifer Lee - <a href="mailto:jclee1@unc.edu">jclee1@unc.edu</a></span>
-              <button type="button" data-copy-email="jclee1@unc.edu">Copy</button>
-            </div>
-            <div class="contact-row">
-              <span>Hamsini Tankala - <a href="mailto:htankala@ad.unc.edu">htankala@ad.unc.edu</a></span>
-              <button type="button" data-copy-email="htankala@ad.unc.edu">Copy</button>
-            </div>
-            <div class="contact-row">
-              <span>Vibhas Nair - <a href="mailto:vibhasn@ad.unc.edu">vibhasn@ad.unc.edu</a></span>
-              <button type="button" data-copy-email="vibhasn@ad.unc.edu">Copy</button>
-            </div>
-            <div class="contact-row">
-              <span>Alex Tang - <a href="mailto:alextang@unc.edu">alextang@unc.edu</a></span>
-              <button type="button" data-copy-email="alextang@unc.edu">Copy</button>
-            </div>
-            <strong>Client</strong>
-            <div class="contact-row">
-              <span>Nick Dokich - <a href="mailto:ndokich@gmail.com">ndokich@gmail.com</a></span>
-              <button type="button" data-copy-email="ndokich@gmail.com">Copy</button>
-            </div>
-          </address>
-          <div class="team-email-box">
-            <span>Entire development team</span>
-            <code data-team-emails>jclee1@unc.edu, htankala@ad.unc.edu, vibhasn@ad.unc.edu, alextang@unc.edu</code>
-            <div class="email-actions">
-              <a href="mailto:jclee1@unc.edu,htankala@ad.unc.edu,vibhasn@ad.unc.edu,alextang@unc.edu">Open email draft</a>
-            </div>
-            <p data-copy-status aria-live="polite"></p>
-          </div>
-        </div>
+        <h2>Related resources</h2>
+        <ul class="resource-links">
+          <li><a href="https://github.com/jennifer566/adcut-logo-vectorizer">Application source</a></li>
+          <li><a href="https://github.com/users/jennifer566/projects/3">Development board</a></li>
+          <li><a href="https://adcut.net/">Adcut</a></li>
+          <li><a href="https://www.cs.unc.edu/~stotts/COMP523-F26/handin.html">COMP 523 hand-in checklist</a></li>
+          <li><a href="design-document.html#technical-resources">Technical and project references</a></li>
+        </ul>
       </div>
     </section>
   </main>
