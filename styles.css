@@ -231,8 +231,18 @@ a {
   color: #c1d9ed;
 }
 
-.team-contact-action {
+.team-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 20px;
+}
+
+.team-contact-actions button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
 }
 
 .copy-feedback {

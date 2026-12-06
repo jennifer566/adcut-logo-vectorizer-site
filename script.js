@@ -3,6 +3,8 @@ const nav = document.querySelector("[data-nav]");
 const navToggle = document.querySelector("[data-nav-toggle]");
 const copyEmailButtons = document.querySelectorAll("[data-copy-email]");
 const copyStatus = document.querySelector("[data-copy-status]");
+const copyTeamButton = document.querySelector("[data-copy-team]");
+const teamEmailLink = document.querySelector("[data-team-email-link]");
 
 const setHeaderState = () => {
   if (!header) return;
@@ -28,18 +30,32 @@ if (navToggle && nav) {
 window.addEventListener("scroll", setHeaderState, { passive: true });
 setHeaderState();
 
-if (copyEmailButtons.length && copyStatus) {
+if (copyStatus) {
+  const copyEmails = async (addresses, successMessage) => {
+    try {
+      await navigator.clipboard.writeText(addresses);
+      copyStatus.textContent = successMessage;
+    } catch {
+      copyStatus.textContent = `Clipboard unavailable. Copy manually: ${addresses}`;
+    }
+  };
+
   copyEmailButtons.forEach((button) => {
     button.addEventListener("click", async () => {
       const email = button.dataset.copyEmail;
       if (!email) return;
 
-      try {
-        await navigator.clipboard.writeText(email);
-        copyStatus.textContent = `Copied ${email}.`;
-      } catch {
-        copyStatus.textContent = `Copy ${email}.`;
-      }
+      await copyEmails(email, `Copied ${email}.`);
     });
   });
+
+  if (copyTeamButton && teamEmailLink) {
+    copyTeamButton.addEventListener("click", async () => {
+      const recipients = teamEmailLink
+        .getAttribute("href")
+        .slice("mailto:".length)
+        .split(",");
+      await copyEmails(recipients.join(", "), `Copied all ${recipients.length} team emails.`);
+    });
+  }
 }
