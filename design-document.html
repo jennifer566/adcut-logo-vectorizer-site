@@ -37,7 +37,7 @@
     <p><a href="deliverables.html">Back to deliverables</a></p>
     <p class="eyebrow">D2 / Design Document</p>
     <h1>Architecture and system metaphor</h1>
-    <p>This document records Team E's current design for the Adcut Logo Vectorizer. It describes the planned software structure and the shared metaphor guiding implementation. Client-specific export conventions and acceptance tolerances remain open until the team receives representative files and downstream requirements.</p>
+    <p>This guide describes the structure of the <a href="deliverables.html#deliverables">submitted build, commit <code>d484077</code></a>, and the design decisions a maintainer needs to understand. Client export conventions and acceptance tolerances remain open.</p>
 
     <section id="architecture">
       <h2>System architecture</h2>
@@ -97,7 +97,22 @@
         <li>uv locks dependencies and runs repeatable commands on Windows, Linux, and macOS.</li>
         <li>pytest, Ruff, pre-commit, and a nine-job operating-system/Python CI matrix provide development checks.</li>
       </ul>
-      <p>The current development build accepts JPEG, PNG, WEBP, GIF, and PDF inputs; creates color-separated SVG paths; previews traced curves; and exports SVG plus DXF R2000 with native SPLINE entities. The repository includes three original test images, seventeen passing automated tests, and passing checks on Windows, Linux, and macOS. Native circle and arc recognition, shared-boundary deduplication, manual editing, and downstream acceptance testing remain implementation work.</p>
+      <p>The submitted build decodes JPEG, PNG, WEBP, GIF, and PDF, traces color-separated SVG paths, and exports SVG, DXF R2000, and a JSON report. DXF preserves traced curves as native splines. Automatic circle and arc recognition, shared-boundary deduplication, manual editing, and downstream acceptance remain open.</p>
+    </section>
+
+    <section id="maintenance">
+      <h2>Repository and module guide</h2>
+      <p>The application is written in Python. GitHub Actions uses YAML to run the locked test matrix. See the <a href="https://github.com/jennifer566/adcut-logo-vectorizer/tree/d484077d9a472631ca46eb75e0e0a45c72bdbce2">submitted repository</a> and its <a href="https://github.com/jennifer566/adcut-logo-vectorizer/blob/d484077d9a472631ca46eb75e0e0a45c72bdbce2/README.md">build README</a>.</p>
+      <ul>
+        <li><code>app.py</code> owns upload, controls, preview, diagnostics, and downloads. It builds <code>VectorizationOptions</code> and passes artwork bytes to the pipeline.</li>
+        <li><code>src/adcut/pipeline.py</code> validates and decodes artwork with Pillow and pypdfium2, traces it with VTracer, and normalizes SVG transforms and paths with svgelements. It returns the geometry and metrics in <code>VectorizationResult</code>.</li>
+        <li><code>src/adcut/presentation.py</code> encodes the generated preview SVG as a data URI for Streamlit. <code>src/adcut/export.py</code> consumes the pipeline result to generate scaled SVG, DXF through ezdxf, and the conversion report.</li>
+        <li><code>tests/</code> covers the pipeline, exporters, and preview encoding. See the <a href="test-plan.html#submission-results">verification results</a>.</li>
+      </ul>
+      <h3>Output formats and units</h3>
+      <p>SVG uses grouped paths in physical output units, retaining path commands and a scale transform. DXF R2000 model space uses inches or millimeters, region layers named <code>REGION_nn_RRGGBB</code>, and a vertical-axis conversion from image to CAD coordinates. Region identifiers reflect conversion ordering.</p>
+      <p>The JSON report has five top-level fields. <code>schema_version</code> is the integer <code>1</code>. <code>source</code> records filename, SHA-256, and pixel dimensions. <code>settings</code> records width, units, color limit, simplification in pixels, minimum area in pixels squared, and the border-color toggle. <code>output</code> records the physical dimensions, units, region and segment counts, and each region's identifier, layer, hex color, and geometry counts. <code>warnings</code> is a list of diagnostic strings. Output width is positive and height preserves the source aspect ratio.</p>
+      <p>See the <a href="specifications.html#submission-scope">specifications</a>, <a href="test-plan.html">test plan</a>, and <a href="user-manual.html">user manual</a>.</p>
     </section>
 
     <section id="open-decisions">
