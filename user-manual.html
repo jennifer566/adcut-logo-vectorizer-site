@@ -7,7 +7,7 @@
     <section><h2>What the application does</h2><p>The app runs on your computer and traces color regions in JPEG, PNG, WEBP, GIF, and PDF artwork. For GIFs and PDFs it uses the first frame or page. The processing limits are 25 MB and 40 megapixels. The app shows an SVG preview and exports SVG, DXF R2000, and a JSON conversion report.</p></section>
     <section id="client-walkthrough">
       <h2>Client walkthrough</h2>
-      <p>This captioned walkthrough shows where to get the Windows build, the setup and launch commands, and a real sample conversion with all three downloads.</p>
+      <p>This captioned walkthrough shows where to get the Windows build, then runs the setup and launch commands in PowerShell. It opens the local app and demonstrates a sample conversion with all three downloads.</p>
       <video controls playsinline preload="metadata" width="960" style="display:block;max-width:100%;height:auto;" aria-label="Adcut client walkthrough">
         <source src="assets/adcut-client-walkthrough.mp4" type="video/mp4">
       </video>
@@ -19,7 +19,7 @@
         <li>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv for Windows</a> and open a new PowerShell window. Enter <code>uv --version</code> to check that it is available.</li>
         <li><a href="https://codeload.github.com/jennifer566/adcut-logo-vectorizer/zip/d484077d9a472631ca46eb75e0e0a45c72bdbce2">Download the submitted source ZIP</a> and extract it into a short path such as <code>C:\adcut</code>. Open PowerShell in the extracted folder that contains <code>app.py</code> and <code>uv.lock</code>.</li>
         <li>Run <code>uv sync --locked --dev</code>. The first setup needs internet access to obtain dependencies and a supported Python version if necessary. Python 3.12 was used for the Windows walkthrough.</li>
-        <li>Run <code>uv run streamlit run app.py</code>. Keep PowerShell open. Open the local address shown in the terminal, usually <code>http://localhost:8501</code>. The Adcut Logo Vectorizer title and <strong>Choose artwork</strong> uploader confirm startup.</li>
+        <li>Run <code>uv run streamlit run app.py</code>. If Streamlit asks for an email on first launch, you can leave it blank and press <kbd>Enter</kbd>. Keep PowerShell open and visit the local address it prints, usually <code>http://localhost:8501</code>. The Adcut Logo Vectorizer title and <strong>Choose artwork</strong> uploader confirm startup.</li>
       </ol>
       <p>To stop the server, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in PowerShell. To reopen it, return to the same folder and run the launch command again. For an update, extract the new source into its own folder and repeat setup. Keep source artwork and downloaded files in your chosen local storage folder.</p>
     </section>
