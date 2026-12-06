@@ -100,6 +100,19 @@
       <p>The submitted build decodes JPEG, PNG, WEBP, GIF, and PDF, traces color-separated SVG paths, and exports SVG, DXF R2000, and a JSON report. DXF preserves traced curves as native splines. Automatic circle and arc recognition, shared-boundary deduplication, manual editing, and downstream acceptance remain open.</p>
     </section>
 
+    <section id="platform-selection">
+      <h2>Platform selection</h2>
+      <table class="course-checklist">
+        <thead><tr><th scope="col">Option</th><th scope="col">Tradeoff and decision</th></tr></thead>
+        <tbody>
+          <tr><td>Python and Streamlit</td><td>Selected for the local Windows workflow. Uploads, settings, preview, and download controls can share the Python processing layer. Manual drawing and editing would need additional interface work.</td></tr>
+          <tr><td>React or Vue with a Python API</td><td>Could support a more flexible geometry editor. A separate frontend and API would add integration and packaging work for the semester.</td></tr>
+          <tr><td>Hosted application</td><td>Could simplify browser access and centralized updates. Hosting would require decisions about customer artwork, access, ownership, and costs. The submitted build processes files locally.</td></tr>
+        </tbody>
+      </table>
+      <p>See <a href="https://docs.streamlit.io/">Streamlit</a> for the interface, <a href="https://github.com/visioncortex/vtracer">VTracer</a> for tracing, and <a href="https://docs.astral.sh/uv/">uv</a> for dependency setup.</p>
+    </section>
+
     <section id="maintenance">
       <h2>Repository and module guide</h2>
       <p>The application is written in Python. GitHub Actions uses YAML to run the locked test matrix. See the <a href="https://github.com/jennifer566/adcut-logo-vectorizer/tree/d484077d9a472631ca46eb75e0e0a45c72bdbce2">submitted repository</a> and its <a href="https://github.com/jennifer566/adcut-logo-vectorizer/blob/d484077d9a472631ca46eb75e0e0a45c72bdbce2/README.md">build README</a>.</p>
@@ -112,6 +125,7 @@
       <h3>Output formats and units</h3>
       <p>SVG uses grouped paths in physical output units, retaining path commands and a scale transform. DXF R2000 model space uses inches or millimeters, region layers named <code>REGION_nn_RRGGBB</code>, and a vertical-axis conversion from image to CAD coordinates. Region identifiers reflect conversion ordering.</p>
       <p>The JSON report has five top-level fields. <code>schema_version</code> is the integer <code>1</code>. <code>source</code> records filename, SHA-256, and pixel dimensions. <code>settings</code> records width, units, color limit, simplification in pixels, minimum area in pixels squared, and the border-color toggle. <code>output</code> records the physical dimensions, units, region and segment counts, and each region's identifier, layer, hex color, and geometry counts. <code>warnings</code> is a list of diagnostic strings. Output width is positive and height preserves the source aspect ratio.</p>
+      <p><a href="assets/sample-vectorization-report.json" download>Download the report from the bundled holes-and-curves example</a> to see the field names and values together.</p>
       <p>See the <a href="specifications.html#submission-scope">specifications</a>, <a href="test-plan.html">test plan</a>, and <a href="user-manual.html">user manual</a>.</p>
     </section>
 

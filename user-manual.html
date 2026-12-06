@@ -17,7 +17,7 @@
       <h2>Install and start on Windows</h2>
       <ol>
         <li>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv for Windows</a> and open a new PowerShell window. Enter <code>uv --version</code> to check that it is available.</li>
-        <li><a href="https://codeload.github.com/jennifer566/adcut-logo-vectorizer/zip/d484077d9a472631ca46eb75e0e0a45c72bdbce2">Download the submitted source ZIP</a> and extract it into a short path such as <code>C:\adcut</code>. Open PowerShell in the extracted folder that contains <code>app.py</code> and <code>uv.lock</code>.</li>
+        <li><a href="assets/adcut-source-d484077.zip" download>Download the submitted source ZIP</a> and extract it into a short path such as <code>C:\adcut</code>. Open PowerShell in the extracted folder that contains <code>app.py</code> and <code>uv.lock</code>.</li>
         <li>Run <code>uv sync --locked --dev</code>. The first setup needs internet access to obtain dependencies and a supported Python version if necessary. Python 3.12 was used for the Windows walkthrough.</li>
         <li>Run <code>uv run streamlit run app.py</code>. If Streamlit asks for an email on first launch, you can leave it blank and press <kbd>Enter</kbd>. Keep PowerShell open and visit the local address it prints, usually <code>http://localhost:8501</code>. The Adcut Logo Vectorizer title and <strong>Choose artwork</strong> uploader confirm startup.</li>
       </ol>

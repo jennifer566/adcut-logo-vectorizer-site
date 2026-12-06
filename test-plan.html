@@ -29,7 +29,7 @@
         <tr><td>Acceptance</td><td>Adcut representative with Team E</td><td>Approved samples, AutoCAD/IGEMS import record, scale/layer review, client decision</td></tr>
       </tbody></table>
     </section>
-    <section><h2>Environments</h2><ul><li>GitHub Actions: Windows, Ubuntu Linux, and macOS with Python 3.11, 3.12, and 3.13 using the committed <code>uv.lock</code>.</li><li>Primary local check: Windows 11, Python 3.12, Streamlit 1.50 or the locked project version, Chrome and Edge. Exact browser versions will be recorded with results.</li><li>Client environment: Windows workstation. AutoCAD and IGEMS versions remain unconfirmed and must be recorded before acceptance testing.</li><li>Final package: the locked uv workflow is testable now; a standalone Windows package will receive a clean-machine test after packaging is selected.</li></ul></section>
+    <section><h2>Environments</h2><ul><li>GitHub Actions: Windows, Ubuntu Linux, and macOS with Python 3.11, 3.12, and 3.13 using the committed <code>uv.lock</code>.</li><li>Verified local checks: Windows, Python 3.12.14, the locked Streamlit version, and Chromium for the live browser check.</li><li>Client environment: Windows workstation. AutoCAD and IGEMS versions remain unconfirmed.</li><li>The course package is the pinned source ZIP and locked uv setup. See the <a href="user-manual.html#windows-setup">Windows instructions</a>.</li></ul></section>
     <section><h2>Automated regression cases</h2>
       <table class="course-checklist"><thead><tr><th>ID</th><th>Input/action</th><th>Expected result</th></tr></thead><tbody>
         <tr><td>UT-01</td><td>Decode JPEG, PNG, WEBP, first GIF frame, and first PDF page</td><td>Normalized RGBA image with correct dimensions</td></tr>
@@ -43,16 +43,16 @@
       </tbody></table>
     </section>
     <section><h2>Manual system and data tests</h2>
-      <table class="course-checklist"><thead><tr><th>ID</th><th>Procedure</th><th>Oracle</th></tr></thead><tbody>
-        <tr><td>SYS-01</td><td>Fresh clone; run <code>uv sync --locked --dev</code> and launch Streamlit</td><td>No undeclared setup step; application opens locally</td></tr>
-        <tr><td>SYS-02</td><td>Upload each repository sample and vary color count and simplification</td><td>Preview and metrics update; downloads remain available</td></tr>
-        <tr><td>SYS-03</td><td>Download SVG and DXF at 10 in and 254 mm</td><td>Equivalent physical size; expected layers and closed paths</td></tr>
-        <tr><td>SYS-04</td><td>Use a low-resolution, gradient, photo, many-color, and corrupt input</td><td>Useful warning or rejection; no silent claim of fabrication readiness</td></tr>
-        <tr><td>CAD-01</td><td>Import approved outputs into confirmed AutoCAD and IGEMS versions</td><td>Correct scale, layers, closure, holes, curves, and visible geometry</td></tr>
-        <tr><td>CUT-01</td><td>Complete client-approved supervised cut</td><td>Adcut records acceptable or rejected result and reasons</td></tr>
+      <table class="course-checklist"><thead><tr><th>ID</th><th>Procedure</th><th>Submission status</th></tr></thead><tbody>
+        <tr><td>SYS-01</td><td>Extract the source ZIP, run <code>uv sync --locked --dev</code>, and launch Streamlit.</td><td>Passed on Windows with a fresh uv environment and a short path.</td></tr>
+        <tr><td>SYS-02</td><td>Upload each original sample and vary the color limit and simplification.</td><td>Partial. Browser upload, preview, and all three downloads passed for <code>holes-and-curves.png</code>. All three original samples converted at the default tracing settings. The full settings sweep remains unverified.</td></tr>
+        <tr><td>SYS-03</td><td>Export at 10 in and 254 mm, then inspect file dimensions and geometry.</td><td>Partial. The browser sample reported 10 in. Three direct conversions produced SVGs with width 254 mm and DXFs with millimeter units and zero ezdxf audit errors. Downstream CAD comparison remains pending.</td></tr>
+        <tr><td>SYS-04</td><td>Check low-resolution artwork, gradients, photographs, many colors, and corrupt input.</td><td>Partial. The pipeline rejected a corrupt PNG with a readable error. No result is recorded for the full difficult-artwork set.</td></tr>
+        <tr><td>CAD-01</td><td>Import approved outputs into the confirmed AutoCAD and IGEMS versions.</td><td>Pending target versions, representative files, and client workflow access.</td></tr>
+        <tr><td>CUT-01</td><td>Complete a client-approved supervised cut.</td><td>Pending CAD validation and client approval.</td></tr>
       </tbody></table>
     </section>
-    <section><h2>Schedule</h2><ul><li><strong>By November 2:</strong> freeze public samples and expected automated results; assign failures to GitHub issues.</li><li><strong>By November 9:</strong> run the full CI matrix and clean Windows installation test.</li><li><strong>By November 16:</strong> finish browser workflow, invalid-input, scaling, and export inspections.</li><li><strong>November 17-30:</strong> conduct client CAD and acceptance testing when files, software access, and a client representative are available.</li><li><strong>Before final delivery:</strong> rerun all automated tests, package checks, import tests, and the handoff checklist.</li></ul></section>
+    <section><h2>Original November test schedule</h2><p>The semester plan targeted fixtures by November 2, setup and CI by November 9, and workflow tests by November 16. Client CAD testing was planned for November 17–30, subject to access. The <a href="#submission-results">submission results</a> and system test statuses above record what was verified.</p></section>
     <section><h2>Entry, exit, and reporting</h2><p>A test starts only with versioned code, identified input, recorded settings, and an expected result. A feature exits testing when required automated checks pass, manual evidence is stored, and no unresolved high-severity defect contradicts D1. Failures become GitHub issues with reproduction steps. Client-dependent tests remain “blocked,” never “passed,” until evidence exists.</p></section>
   </main><footer class="site-footer"><div class="content-shell footer-inner"><p>Adcut Logo Vectorizer, UNC COMP 523</p><a href="#top">Back to top</a></div></footer><script src="script.js"></script>
 </body></html>

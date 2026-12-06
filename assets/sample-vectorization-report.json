@@ -1,0 +1,48 @@
+{
+  "output": {
+    "closed_path_count": 2,
+    "curve_segment_count": 31,
+    "height": 6.666666666666667,
+    "line_segment_count": 0,
+    "region_count": 2,
+    "regions": [
+      {
+        "closed_path_count": 1,
+        "color": "#13294B",
+        "curve_segment_count": 20,
+        "identifier": 1,
+        "layer": "REGION_01_13294B",
+        "line_segment_count": 0
+      },
+      {
+        "closed_path_count": 1,
+        "color": "#4B9CD3",
+        "curve_segment_count": 11,
+        "identifier": 2,
+        "layer": "REGION_02_4B9CD3",
+        "line_segment_count": 0
+      }
+    ],
+    "units": "in",
+    "width": 10.0
+  },
+  "schema_version": 1,
+  "settings": {
+    "curve_simplification_pixels": 1.5,
+    "ignore_dominant_border_color": true,
+    "maximum_colors": 4,
+    "minimum_area_pixels": 12.0,
+    "output_width": 10.0,
+    "units": "in"
+  },
+  "source": {
+    "filename": "holes-and-curves.png",
+    "height_pixels": 600,
+    "sha256": "7151cfb401020cc6f70bce0817c15cf1a6c70dd4a7a526803b346bd01c1144ed",
+    "width_pixels": 900
+  },
+  "warnings": [
+    "Curves are exported as native cubic DXF splines; circle and arc recognition still requires validation.",
+    "Review all paths and scale in CAD software before sending output to cutting equipment."
+  ]
+}
