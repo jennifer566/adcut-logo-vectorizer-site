@@ -15,7 +15,7 @@
           <tr><td>Locked dependency setup and CI</td><td>Passed</td><td>All nine jobs succeeded across Windows, Ubuntu, and macOS with Python 3.11, 3.12, and 3.13. Each job installs the lockfile and runs lint, format checks, and tests. <a href="https://github.com/jennifer566/adcut-logo-vectorizer/actions/runs/41898469175">View CI run</a>.</td></tr>
           <tr><td>Streamlit sample conversion</td><td>Passed</td><td>Injected <code>examples/holes-and-curves.png</code> at the upload boundary. The app rendered the SVG preview element, produced two color regions and two closed SVG paths, and generated SVG, DXF, and JSON download payloads. Default output width was 10 inches.</td></tr>
           <tr><td>Export inspection</td><td>Passed for the sample</td><td>The SVG and JSON parsed and agreed on path count. ezdxf opened the inch-unit R2000 file with five native spline entities and reported zero audit errors.</td></tr>
-          <tr><td>Client CAD import and fabrication acceptance</td><td>Pending</td><td>AutoCAD/IGEMS compatibility, physical cutting, representative Adcut artwork, and client sign-off remain unverified. A DXF audit establishes file readability in ezdxf.</td></tr>
+          <tr><td>Client handoff acceptance</td><td>Passed on November 30, 2026, as reported by Team E</td><td>Nick Dokich confirmed by email that he accessed the materials, ran the app, and completed the <a href="handoff-plan.html#acceptance-checklist">checklist</a>, including downstream compatibility for agreed samples. Specific CAD versions and a separate supervised cutting result are undocumented.</td></tr>
         </tbody>
       </table>
     </section>
@@ -46,10 +46,10 @@
       <table class="course-checklist"><thead><tr><th>ID</th><th>Procedure</th><th>Submission status</th></tr></thead><tbody>
         <tr><td>SYS-01</td><td>Extract the source ZIP, run <code>uv sync --locked --dev</code>, and launch Streamlit.</td><td>Passed on Windows with a fresh uv environment and a short path.</td></tr>
         <tr><td>SYS-02</td><td>Upload each original sample and vary the color limit and simplification.</td><td>Partial. Browser upload, preview, and all three downloads passed for <code>holes-and-curves.png</code>. All three original samples converted at the default tracing settings. The full settings sweep remains unverified.</td></tr>
-        <tr><td>SYS-03</td><td>Export at 10 in and 254 mm, then inspect file dimensions and geometry.</td><td>Partial. The browser sample reported 10 in. Three direct conversions produced SVGs with width 254 mm and DXFs with millimeter units and zero ezdxf audit errors. Downstream CAD comparison remains pending.</td></tr>
+        <tr><td>SYS-03</td><td>Export at 10 in and 254 mm, then inspect file dimensions and geometry.</td><td>The browser sample reported 10 in. Three direct conversions produced SVGs with width 254 mm and DXFs with millimeter units and zero ezdxf audit errors. The client also confirmed scale and units for agreed samples through the handoff checklist.</td></tr>
         <tr><td>SYS-04</td><td>Check low-resolution artwork, gradients, photographs, many colors, and corrupt input.</td><td>Partial. The pipeline rejected a corrupt PNG with a readable error. No result is recorded for the full difficult-artwork set.</td></tr>
-        <tr><td>CAD-01</td><td>Import approved outputs into the confirmed AutoCAD and IGEMS versions.</td><td>Pending target versions, representative files, and client workflow access.</td></tr>
-        <tr><td>CUT-01</td><td>Complete a client-approved supervised cut.</td><td>Pending CAD validation and client approval.</td></tr>
+        <tr><td>CAD-01</td><td>Import approved outputs in the client CAD workflow.</td><td>Client checklist passed for agreed samples. Separate AutoCAD and IGEMS version-specific results are undocumented.</td></tr>
+        <tr><td>CUT-01</td><td>Complete a client-approved supervised cut.</td><td>A separate supervised cutting result is undocumented.</td></tr>
       </tbody></table>
     </section>
     <section><h2>Original November test schedule</h2><p>The semester plan targeted fixtures by November 2, setup and CI by November 9, and workflow tests by November 16. Client CAD testing was planned for November 17–30, subject to access. The <a href="#submission-results">submission results</a> and system test statuses above record what was verified.</p></section>
